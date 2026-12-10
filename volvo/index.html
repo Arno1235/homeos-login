@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- homeos login relay for Volvo ID (tools/login-relay/README.md). Volvo's developer portal refuses
+     localhost redirect URIs, so the app is registered with this public page. It forwards the browser,
+     with Volvo's answer, to the homeos dashboard named in `state` (set by edge-car). No secrets here:
+     the code is useless without the app's client secret, which only edge-car has. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>homeos · Volvo login</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f7f7; --panel: #fff; --ink: #11171c; --muted: #6f6f6f; --line: #ebebeb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #11171c; --panel: #1a2229; --ink: #e8ecef; --muted: #9aa5ae; --line: #2a343c; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 34rem; margin: 12vh auto; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Volvo login</h1>
+  <p id="msg">Passing the login on to your homeos dashboard…</p>
+  <noscript><p>This page needs JavaScript to pass the login on to your dashboard.</p></noscript>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var state = params.get('state') || '';
+    var dot = state.indexOf('.');
+    var target = null;
+    if (dot > 0) {
+      try {
+        var b64 = state.slice(dot + 1).replace(/-/g, '+').replace(/_/g, '/');
+        var url = new URL(window.atob(b64));
+        var path = url.pathname.replace(/\/+$/, '');
+        if ((url.protocol === 'http:' || url.protocol === 'https:') && path === '/oauth/volvo' &&
+            !url.username && !url.password && !url.search && !url.hash) {
+          target = url.origin + url.pathname;
+        }
+      } catch (e) { target = null; }
+    }
+    if (!target) {
+      document.getElementById('msg').textContent =
+        'This page passes a Volvo login on to a homeos dashboard, but this address does not say which one. ' +
+        'Start the login again from the Car page.';
+      return;
+    }
+    window.location.replace(target + window.location.search);
+  })();
+</script>
+</body>
+</html>
