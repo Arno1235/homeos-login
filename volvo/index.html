@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- homeos login relay for Volvo ID (tools/login-relay/README.md). Volvo's developer portal refuses
+<!-- homefx login relay for Volvo ID (tools/login-relay/README.md). Volvo's developer portal refuses
      localhost redirect URIs, so the app is registered with this public page. It forwards the browser,
-     with Volvo's answer, to the homeos dashboard named in `state` (set by edge-car). No secrets here:
+     with Volvo's answer, to the homefx dashboard named in `state` (set by edge-car). No secrets here:
      the code is useless without the app's client secret, which only edge-car has. -->
 <html lang="en">
 <head>
@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>homeos · Volvo login</title>
+<title>homefx · Volvo login</title>
 <style>
   :root { color-scheme: light dark; --bg: #f7f7f7; --panel: #fff; --ink: #11171c; --muted: #6f6f6f; --line: #ebebeb; }
   @media (prefers-color-scheme: dark) { :root { --bg: #11171c; --panel: #1a2229; --ink: #e8ecef; --muted: #9aa5ae; --line: #2a343c; } }
@@ -22,7 +22,7 @@
 <body>
 <main>
   <h1>Volvo login</h1>
-  <p id="msg">Passing the login on to your homeos dashboard…</p>
+  <p id="msg">Passing the login on to your homefx dashboard…</p>
   <noscript><p>This page needs JavaScript to pass the login on to your dashboard.</p></noscript>
 </main>
 <script>
@@ -44,7 +44,7 @@
     }
     if (!target) {
       document.getElementById('msg').textContent =
-        'This page passes a Volvo login on to a homeos dashboard, but this address does not say which one. ' +
+        'This page passes a Volvo login on to a homefx dashboard, but this address does not say which one. ' +
         'Start the login again from the Car page.';
       return;
     }
